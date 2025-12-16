@@ -1,36 +1,120 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HabitPulse
+
+A modern habit tracking application that helps users build and maintain healthy habits with social features and gamification.
+
+## Live Demo
+
+🚀 **Deployed URL:** [https://habit-pulse-cyan.vercel.app/](https://habit-pulse-cyan.vercel.app/)
+
+## Features
+
+- **Habit Management** - Create, track, and manage your daily habits
+- **Dashboard** - Visualize your progress, daily checkins help follow discipline
+- **Social Feed** - Follow friends and see their habit achievements
+- **Leaderboard** - Compete with others and stay motivated
+- **User Authentication** - Secure login and signup with JWT
+- **Responsive Design** - Works seamlessly on desktop and mobile devices
+
+## Tech Stack
+
+- **Frontend:** Next.js 16, React 19, TypeScript
+- **Styling:** Tailwind CSS 4
+- **Database:** PostgreSQL (Neon)
+- **ORM:** Prisma
+- **Authentication:** JWT (jsonwebtoken)
+- **Icons:** Lucide React
+- **Password Hashing:** bcrypt
+
+## Prerequisites
+
+Before running this project, make sure you have:
+
+- Node.js (v18 or higher)
+- npm or yarn package manager
+- PostgreSQL database (or use the provided Neon database URL)
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the Repository
+
+git clone <your-repo-url>
+cd HabitPulse
+
+### 2. Install Dependencies
+
+npm install
+
+### 3. Environment Variables
+
+Create a `.env` file in the root directory and add the following variables:
+
+# Database
+DATABASE_URL=your_postgresql_database_url
+
+# JWT Secret (use a strong random string)
+JWT_SECRET=your_jwt_secret_key
+
+# API Configuration
+NEXT_PUBLIC_API_URL=/api
+PORT=3000
+NODE_ENV=development
+```
+
+**Important:**
+- Replace `your_postgresql_database_url` with your PostgreSQL connection string
+- Replace `your_jwt_secret_key` with a secure random string
+- The deployed version uses Neon PostgreSQL database
+
+### 4. Setup Database
+
+Run Prisma migrations to set up your database schema:
+
+```bash
+npx prisma generate
+npx prisma db push
+```
+
+### 5. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser to see the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - Start the development server
+- `npm run build` - Build the application for production
+- `npm start` - Start the production server
+- `npm run lint` - Run ESLint for code linting
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+HabitPulse/
+├── app/
+│   ├── auth/              # Authentication pages
+│   ├── dashboard/         # User dashboard and habit management
+│   ├── feed/              # Social feed features
+│   ├── leaderboard/       # Leaderboard page
+│   └── api/               # API routes
+├── prisma/
+│   └── schema.prisma      # Database schema
+├── public/                # Static assets
+└── .env                   # Environment variables (not in git)
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Database Schema
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The application uses Prisma ORM with PostgreSQL. Key models include:
+- **User** - User accounts and profiles
+- **Habit** - User habits and tracking data
+- **Follow** - Social following relationships
+- **Activity** - User activity feed
 
-## Deploy on Vercel
+Run `npx prisma studio` to explore your database with a GUI.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This application is deployed on Vercel. 
